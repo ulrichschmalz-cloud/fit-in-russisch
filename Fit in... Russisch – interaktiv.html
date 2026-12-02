@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit in... Russisch – interaktiv</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4c4 8 14 12 14 24 0 6-4 10-8 10H26c-4 0-8-4-8-10C18 16 28 12 32 4z' fill='%23d4a017'/%3E%3Crect x='20' y='38' width='24' height='22' fill='%231a4aa0'/%3E%3C/svg%3E">
+<style>
+:root{--acc:#1a4aa0;--acc2:#6f9be0;--gold:#d4a017;--paper:#f6f8ff;--ink:#16213a;--card:#fff;--ok:#1e8a4c;--bad:#c0392b;--mid:#e8a400}
+body.lvB{--acc:#a8201a;--acc2:#e0a526;--paper:#fff9ee;--ink:#2a1508}
+body.lvC{--acc:#1b1b1b;--acc2:#c9a227;--paper:#f7f3ea;--ink:#1b1b1b}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans",sans-serif;color:var(--ink);background:var(--paper);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%231a4aa0' stroke-opacity='.07' stroke-width='2'%3E%3Ccircle cx='60' cy='60' r='10'/%3E%3Cpath d='M60 50c-8-14 8-14 0 0M60 70c8 14-8 14 0 0M50 60c-14 8-14-8 0 0M70 60c14-8 14 8 0 0'/%3E%3Ccircle cx='0' cy='0' r='6'/%3E%3Ccircle cx='120' cy='0' r='6'/%3E%3Ccircle cx='0' cy='120' r='6'/%3E%3Ccircle cx='120' cy='120' r='6'/%3E%3C/g%3E%3C/svg%3E")}
+body.lvB{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23a8201a' fill-opacity='.06'%3E%3Cpath d='M60 30c12 10 12 30 0 40-12-10-12-30 0-40z'/%3E%3Ccircle cx='60' cy='86' r='6' fill='%23e0a526' fill-opacity='.12'/%3E%3Cpath d='M10 100c10-4 20 4 30 0' stroke='%23e0a526' stroke-opacity='.15' fill='none' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E")}
+body.lvC{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='.18' stroke-width='1.5'%3E%3Cpath d='M45 10l8 20 20 8-20 8-8 20-8-20-20-8 20-8z'/%3E%3C/g%3E%3C/svg%3E")}
+header{background:var(--acc);color:#fff;position:relative;overflow:hidden}
+body.lvC header{background:linear-gradient(135deg,#111,#2b2618)}
+header .in{max-width:980px;margin:auto;padding:14px 18px 18px;display:flex;gap:14px;align-items:center}
+header h1{margin:0;font-size:1.35rem;line-height:1.2}
+header .ru{font-family:Georgia,"Times New Roman",serif;font-size:1.05rem;opacity:.92}
+header a{color:#fff}
+.band{height:12px;background:repeating-linear-gradient(90deg,var(--acc2) 0 16px,#fff 16px 20px,var(--gold) 20px 36px,#fff 36px 40px)}
+body.lvA .band{background:repeating-linear-gradient(90deg,#fff 0 6px,var(--acc2) 6px 18px,#fff 18px 24px,#0d3a8a 24px 30px)}
+.badge{display:inline-block;background:var(--gold);color:#1b1b1b;font-weight:700;border-radius:999px;padding:2px 10px;font-size:.85rem}
+main{max-width:980px;margin:auto;padding:16px}
+.card{background:var(--card);border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:16px 18px;margin:14px 0;border-top:5px solid var(--acc2)}
+h2{margin:.2em 0 .5em;font-size:1.2rem;color:var(--acc)}
+body.lvC h2{color:#7a5d00}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button{border:2px solid var(--acc);background:#fff;color:var(--acc);border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer;font-size:.95rem}
+body.lvC .tabs button{border-color:#7a5d00;color:#7a5d00}
+.tabs button.on{background:var(--acc);color:#fff}
+body.lvC .tabs button.on{background:#1b1b1b;color:var(--acc2);border-color:#1b1b1b}
+button.b{border:0;background:var(--acc);color:#fff;border-radius:10px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.95rem;margin:3px}
+button.b.alt{background:var(--acc2);color:#1b1b1b}
+button.b.ghost{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+button.play{border:0;background:var(--acc2);color:#1b1b1b;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:15px;flex:none}
+.rus{font-family:Georgia,"Times New Roman",serif;font-size:1.18rem}
+.line{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:10px}
+.line.hl{background:rgba(212,160,23,.25)}
+.hide .rus{filter:blur(6px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 1px 6px rgba(0,0,0,.08);border-left:7px solid #1a4aa0}
+.tile.B{border-left-color:#a8201a}.tile.C{border-left-color:#c9a227}
+.tile b{font-size:1.05rem}.tile small{display:block;opacity:.8}
+.vocab{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:6px 12px;align-items:center}
+.vocab a{font-size:.8rem}
+.flash{perspective:900px;margin:12px auto;width:min(420px,100%);height:190px;cursor:pointer}
+.flash .fi{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flip .fi{transform:rotateY(180deg)}
+.flash .f,.flash .bk{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:1.5rem;box-shadow:0 3px 12px rgba(0,0,0,.15)}
+.flash .f{background:#fff;border:3px solid var(--acc2)}
+.flash .bk{background:var(--acc);color:#fff;transform:rotateY(180deg)}
+input.t,textarea{font-size:1.08rem;padding:7px 9px;border:2px solid #c8cde0;border-radius:9px;font-family:inherit;width:100%;max-width:520px}
+input.t.ok{border-color:var(--ok);background:#eafaf0}input.t.bad{border-color:var(--bad);background:#fdecea}input.t.mid{border-color:var(--mid);background:#fff6dd}
+.item{padding:10px 0;border-bottom:1px dashed #d8dbe8}
+.fb{font-size:.92rem;margin-top:4px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.opts button{border:2px solid #c8cde0;background:#fff;border-radius:12px;padding:12px;font-size:1.05rem;cursor:pointer}
+.opts button.ok{border-color:var(--ok);background:#eafaf0}.opts button.bad{border-color:var(--bad);background:#fdecea}
+.kb{display:flex;flex-direction:column;gap:4px;margin-top:10px;user-select:none}
+.kb div{display:flex;gap:3px;justify-content:center;flex-wrap:wrap}
+.kb button{min-width:30px;padding:7px 4px;border:1px solid #c8cde0;background:#fff;border-radius:7px;font-size:1rem;cursor:pointer}
+.xp{margin-left:auto;text-align:right;font-weight:700}
+.bar{height:10px;border-radius:9px;background:#e3e6f2;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--gold))}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.92rem}
+.ctl select{max-width:240px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1b1b1b;color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.sol{background:#fff8e1;border-left:5px solid var(--gold);padding:8px 12px;border-radius:8px;margin-top:8px;white-space:pre-wrap}
+.note{font-size:.88rem;opacity:.85}
+.big{font-size:1.25rem}
+footer{text-align:center;font-size:.8rem;opacity:.7;padding:20px}
+.badges span{display:inline-block;margin-right:4px;filter:grayscale(1);opacity:.35}
+.badges span.on{filter:none;opacity:1}
+@media(max-width:560px){.vocab{grid-template-columns:auto 1fr;}.vocab .de{grid-column:2}.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="lvA">
+<header><div class="in">
+ <svg width="54" height="64" viewBox="0 0 54 64" aria-hidden="true"><ellipse cx="27" cy="44" rx="20" ry="19" fill="#c0392b"/><circle cx="27" cy="20" r="15" fill="#c0392b"/><circle cx="27" cy="21" r="10" fill="#fde7d2"/><path d="M12 22c4-10 26-10 30 0" fill="#e0a526"/><circle cx="23" cy="21" r="1.4" fill="#222"/><circle cx="31" cy="21" r="1.4" fill="#222"/><circle cx="21" cy="25" r="2" fill="#f5a3a3"/><circle cx="33" cy="25" r="2" fill="#f5a3a3"/><path d="M24 27q3 2 6 0" stroke="#a33" fill="none"/><ellipse cx="27" cy="46" rx="11" ry="10" fill="#fff"/><circle cx="27" cy="46" r="5" fill="#e0a526"/><path d="M27 37c3 4 3 6 0 9-3-3-3-5 0-9z" fill="#1a4aa0"/></svg>
+ <div><h1 id="h1">Fit in... Russisch</h1><div class="ru" id="hru">Русский язык – шаг за шагом</div></div>
+ <div class="xp"><span id="xp">0</span> XP ⭐<div class="note"><a href="./">Übersicht</a></div></div>
+</div><div class="band"></div></header>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+<footer>Fit in... Russisch · Ulrich Schmalz · Stimmen: Sprachausgabe deines Geräts (ru-RU) · Originalstimmen: Videos &amp; Forvo-Aufnahmen</footer>
+<script src="data.js"></script>
+<script>
+const D=window.DATA, $=s=>document.querySelector(s), app=$('#app');
+const P=new URLSearchParams(location.search);
+let S={xp:0,b:{},notes:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('fir')||'{}'))}catch(e){}
+function save(){try{localStorage.setItem('fir',JSON.stringify(S))}catch(e){} $('#xp').textContent=S.xp}
+function addXP(n,msg){S.xp+=n;save();toast((msg||'Молоде́ц!')+' +'+n+' XP')}
+function badge(l,k){S.b[l]=S.b[l]||{};if(!S.b[l][k]){S.b[l][k]=1;save();toast('Abzeichen erreicht! 🏅')}}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600)}
+const strip=s=>s.replace(/́/g,'');
+const norm=s=>strip(String(s)).toLowerCase().replace(/ё/g,'е').replace(/[.,!?;:«»"„“()\-–—…\/]/g,' ').replace(/\s+/g,' ').trim();
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){let c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));p=c}return p[n]}
+function check(u,ans){const alts=ans.split(' / ').map(norm),x=norm(u);if(!x)return 0;if(alts.includes(x))return 2;const best=Math.max(...alts.map(a=>1-lev(a,x)/Math.max(a.length,x.length)));return best>=.85?1:0}
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+// ---------- Sprachausgabe ----------
+let voices=[],voice=null,rate=1;
+function loadV(){voices=(speechSynthesis.getVoices()||[]).filter(v=>/^ru/i.test(v.lang));
+ const pref=['Google','Milena','Yuri','Svetlana','Dariya','Dmitry','Natural','Online'];
+ const saved=S.voice;voice=voices.find(v=>v.name==saved)||voices.slice().sort((a,b)=>score(b)-score(a))[0]||null;
+ function score(v){let s=0;pref.forEach((p,i)=>{if(v.name.includes(p))s+=10-i});return s}
+ const sel=$('#vsel');if(sel){sel.innerHTML=voices.map(v=>`<option ${voice&&v.name==voice.name?'selected':''}>${esc(v.name)}</option>`).join('')||'<option>keine russische Stimme gefunden</option>'}}
+if('speechSynthesis' in window){loadV();speechSynthesis.onvoiceschanged=loadV}
+function say(t,onend,r){if(!('speechSynthesis' in window)){toast('Sprachausgabe nicht verfügbar');return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(strip(t).replace(/—/g,''));u.lang='ru-RU';if(voice)u.voice=voice;u.rate=r||rate;if(onend)u.onend=onend;speechSynthesis.speak(u)}
+function ctl(lv){rate=S.rate&&S.rate[lv]||D.rate[lv];return `<div class="ctl">🗣️ Stimme: <select id="vsel" onchange="S.voice=this.value;loadV();save()"></select>
+ Tempo: <input type="range" min="0.5" max="1.4" step="0.05" value="${rate}" oninput="rate=+this.value;S.rate=S.rate||{};S.rate['${lv}']=rate;save();$('#rv').textContent=rate.toFixed(2)"> <span id="rv">${rate.toFixed(2)}</span>
+ <span class="note">(empfohlen für ${lv}: ${D.rate[lv]})</span></div>`}
+const lvc=lv=>lv[0]=='A'?'lvA':lv[0]=='B'?'lvB':'lvC';
+// ---------- Übersicht ----------
+function home(){document.body.className='lvA';
+ let h=`<div class="card"><h2>Добро пожаловать! Willkommen!</h2><p>Hier findest du zu jeder Lektion des PDF-Lehrgangs die interaktiven Zusatzübungen: <b>Hören</b> mit russischer Stimme im passenden Tempo, <b>Vokabeltrainer</b> mit Karteikarten und Muttersprachler-Aufnahmen, <b>Quiz</b>, <b>Lückentexte</b> mit Sofortkorrektur, <b>Diktat</b> und <b>Kultur</b> mit Original-Videos. Sammle XP und Abzeichen 🎧 ✅ ✍️ 🎙️!</p>
+ <p class="note">Tipp: Am besten klingt die Sprachausgabe in Chrome/Edge oder auf dem Smartphone mit installierter russischer Stimme (Einstellungen → Sprache → Text-in-Sprache).</p></div>`;
+ [['A1','A2','Gschel-Blau · Grundstufe'],['B1','B2','Chochloma-Rot · Mittelstufe'],['C1','C2','Palech-Gold · Oberstufe']].forEach(g=>{
+  h+=`<div class="card"><h2>${g[0]} / ${g[1]} <span class="note">${g[2]}</span></h2><div class="grid">`;
+  D.lessons.filter(l=>l.lv==g[0]||l.lv==g[1]).forEach(l=>{const b=S.b[l.n]||{};h+=`<a class="tile ${l.lv[0]}" href="?l=${l.n}"><b>${l.n}. ${esc(l.de)}</b><small class="rus" style="font-size:1rem">${esc(l.ru)}</small><small>${l.lv} · <span class="badges">${['h','q','g','d'].map((k,i)=>`<span class="${b[k]?'on':''}">${['🎧','✅','✍️','🎙️'][i]}</span>`).join('')}</span></small></a>`});
+  h+=`</div></div>`});
+ h+=`<div class="card"><h2>Klausuren – Hörteile</h2><div class="grid">${D.exams.map(e=>`<a class="tile C" href="?x=${e.id}"><b>${esc(e.title)}</b><small>${esc(e.sub)} · ${e.lv}</small></a>`).join('')}</div></div>`;
+ app.innerHTML=h}
+// ---------- Lektion ----------
+let L=null,tab='h';
+function lesson(n){L=D.lessons.find(l=>l.n==n);if(!L)return home();document.body.className=lvc(L.lv);
+ $('#h1').textContent=`Lektion ${L.n}: ${L.de}`;$('#hru').textContent=strip(L.ru)+'  ·  '+L.lv;document.title=`Fit in... Russisch – Lektion ${L.n}`;
+ const T=[['h','🎧 Hören'],['v','🃏 Vokabeln'],['q','✅ Quiz'],['g','✍️ Übungen'],['d','🎙️ Diktat'],['k','🌍 Kultur']];
+ app.innerHTML=`<div class="card"><div class="ctl"><span class="badge">${L.lv}</span> <b>Ziele:</b> ${L.goals.map(esc).join(' · ')}</div><div style="margin-top:8px">${ctl(L.lv)}</div>
+ <div class="tabs">${T.map(t=>`<button data-t="${t[0]}" class="${t[0]==tab?'on':''}">${t[1]}</button>`).join('')}</div>
+ <div class="ctl"><a href="?l=${L.n-1}" ${L.n<2?'hidden':''}>◀ Lektion ${L.n-1}</a> <a href="?l=${L.n+1}" style="margin-left:auto" ${L.n>39?'hidden':''}>Lektion ${L.n+1} ▶</a></div></div><div id="pane"></div>`;
+ loadV();document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));pane()});pane()}
+function pane(){const p=$('#pane');speechSynthesis&&speechSynthesis.cancel();({h:hoeren,v:vokabeln,q:quiz,g:uebungen,d:diktat,k:kultur})[tab](p)}
+function lines(){return L.text.split('\n').flatMap(s=>s.trim().split(/(?<=[.!?…]»?)\s+(?=[«А-ЯЁA-Z—])/u)).map(s=>s.trim()).filter(s=>s&&s!='…')}
+function hoeren(p){const ls=lines();
+ p.innerHTML=`<div class="card"><h2>🎧 ${esc(L.tt)}</h2><p class="note">Höre zuerst ohne Text (Text verbergen), dann mit Text. Sprich jede Zeile nach – Satz für Satz.</p>
+ <button class="b" id="all">▶ Alles abspielen</button><button class="b ghost" id="hide">👁️ Text verbergen</button><button class="b ghost" id="slow">🐢 langsam</button>
+ <div id="ls" style="margin-top:10px">${ls.map((s,i)=>`<div class="line" id="ln${i}"><button class="play" data-i="${i}">▶</button><span class="rus">${esc(s)}</span></div>`).join('')}</div></div>`;
+ p.querySelectorAll('.play').forEach(b=>b.onclick=()=>{hl(b.dataset.i);say(ls[b.dataset.i],()=>hl(-1))});
+ let slow=false;$('#slow').onclick=e=>{slow=!slow;e.target.textContent=slow?'🐇 normal':'🐢 langsam'};
+ $('#hide').onclick=()=>$('#ls').classList.toggle('hide');
+ $('#all').onclick=()=>{let i=0;const nx=()=>{if(i>=ls.length){hl(-1);badge(L.n,'h');addXP(5,'Отли́чно!');return}hl(i);say(ls[i],()=>{i++;setTimeout(nx,350)},slow?rate*.75:rate)};nx()};
+ function hl(i){p.querySelectorAll('.line').forEach((x,j)=>x.classList.toggle('hl',j==i))}}
+function word(r){return strip(r).split(/[ (,\/–]/)[0]}
+function vokabeln(p){const V=L.vocab_list;let k=0;
+ p.innerHTML=`<div class="card"><h2>🃏 Karteikarten</h2><div class="flash" id="fc"><div class="fi"><div class="f rus" id="ff"></div><div class="bk" id="fb"></div></div></div>
+ <div style="text-align:center"><button class="b ghost" id="pv">◀</button><button class="b" id="sp">🔊 anhören</button><button class="b alt" id="kn">✔ kann ich</button><button class="b ghost" id="nx">▶</button><div class="note" id="cnt"></div></div></div>
+ <div class="card"><h2>📋 Wortliste</h2><p class="note">🔊 = Sprachausgabe · <b>Forvo</b> = Aufnahmen von Muttersprachlerinnen und Muttersprachlern</p><div class="vocab">${V.map((v,i)=>`<button class="play" data-i="${i}">▶</button><span class="rus">${esc(v[0])}</span><span class="de">${esc(v[1])}</span><a target="_blank" rel="noopener" href="https://forvo.com/word/${encodeURIComponent(word(v[0]))}/#ru">Forvo ↗</a>`).join('')}</div></div>`;
+ const show=()=>{$('#fc').classList.remove('flip');$('#ff').textContent=V[k][0];$('#fb').textContent=V[k][1];$('#cnt').textContent=(k+1)+' / '+V.length};
+ $('#fc').onclick=()=>$('#fc').classList.toggle('flip');$('#sp').onclick=()=>say(V[k][0]);
+ $('#nx').onclick=()=>{k=(k+1)%V.length;show()};$('#pv').onclick=()=>{k=(k-1+V.length)%V.length;show()};
+ $('#kn').onclick=()=>{addXP(1,'Хорошо́!');k=(k+1)%V.length;show()};
+ p.querySelectorAll('.vocab .play').forEach(b=>b.onclick=()=>say(V[b.dataset.i][0]));show()}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function quiz(p){const V=L.vocab_list;let pool=[];
+ shuffle(V).slice(0,10).forEach((v,i)=>{const t=i%3;const others=shuffle(V.filter(x=>x!=v)).slice(0,3);pool.push({t,v,opts:shuffle([v,...others])})});
+ let i=0,ok=0;
+ const draw=()=>{if(i>=pool.length){const pc=Math.round(ok/pool.length*100);p.innerHTML=`<div class="card" style="text-align:center"><h2>Ergebnis: ${ok} / ${pool.length}</h2><div class="big">${pc>=80?'🏆 Великоле́пно!':pc>=50?'👍 Непло́хо!':'💪 Ещё раз!'}</div><div class="bar"><i style="width:${pc}%"></i></div><button class="b" onclick="pane()">Neues Quiz</button></div>`;if(pc>=80)badge(L.n,'q');return}
+  const q=pool[i];const prompt=q.t==0?`<span class="rus big">${esc(q.v[0])}</span><div class="note">Was bedeutet das?</div>`:q.t==1?`<span class="big">${esc(q.v[1])}</span><div class="note">Wie heißt das auf Russisch?</div>`:`<button class="b" id="qa">🔊 Hören</button><div class="note">Welches Wort hörst du?</div>`;
+  p.innerHTML=`<div class="card"><h2>✅ Frage ${i+1} / ${pool.length}</h2><div class="bar"><i style="width:${i/pool.length*100}%"></i></div><div style="margin-top:12px;text-align:center">${prompt}</div><div class="opts">${q.opts.map((o,j)=>`<button data-j="${j}" class="${q.t==0?'':'rus'}">${esc(q.t==0?o[1]:o[0])}</button>`).join('')}</div></div>`;
+  if(q.t==2){$('#qa').onclick=()=>say(q.v[0]);setTimeout(()=>say(q.v[0]),300)}
+  p.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const o=q.opts[b.dataset.j];const r=o==q.v;b.classList.add(r?'ok':'bad');
+   if(r){ok++;addXP(5,'Пра́вильно!')}else{p.querySelectorAll('.opts button').forEach(x=>{if(q.opts[x.dataset.j]==q.v)x.classList.add('ok')})}
+   say(q.v[0]);setTimeout(()=>{i++;draw()},1300)})};draw()}
+let focusEl=null;
+function kb(){const R=['ё й ц у к е н г ш щ з х ъ','ф ы в а п р о л д ж э','я ч с м и т ь б ю'];return `<div class="kb"><div class="note" style="text-align:center">Kyrillische Tastatur (ЙЦУКЕН)</div>${R.map(r=>`<div>${r.split(' ').map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('')}</div>`).join('')}<div><button type="button" data-c=" " style="min-width:160px">Leertaste</button><button type="button" data-c="⌫">⌫</button></div></div>`}
+function bindKb(p){p.querySelectorAll('input.t,textarea').forEach(e=>e.addEventListener('focus',()=>focusEl=e));
+ p.querySelectorAll('.kb button').forEach(b=>b.onmousedown=e=>{e.preventDefault();if(!focusEl)return;const c=b.dataset.c;const s=focusEl.selectionStart,v=focusEl.value;
+  if(c=='⌫'){focusEl.value=v.slice(0,Math.max(0,s-1))+v.slice(focusEl.selectionEnd);focusEl.selectionStart=focusEl.selectionEnd=Math.max(0,s-1)}else{focusEl.value=v.slice(0,s)+c+v.slice(focusEl.selectionEnd);focusEl.selectionStart=focusEl.selectionEnd=s+1}})}
+function uebungen(p){let h='';
+ L.ex.forEach((e,ei)=>{h+=`<div class="card"><h2>✍️ Übung ${ei+1}</h2><p>${esc(e[0])}</p>`;
+  e[1].forEach((it,ii)=>{const id=`e${ei}_${ii}`;const q=esc(it[0]);
+   if(e[2]=='gap'){const qq=q.includes('___')?q.replace('___',`<input class="t" id="${id}" style="width:auto;min-width:130px" autocomplete="off" autocapitalize="off" spellcheck="false">`):`${q}<br><input class="t" id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false">`;
+    h+=`<div class="item"><span class="${/[а-яё]/i.test(it[0])?'rus':''}">${qq}</span> <button class="play" data-s="${esc(strip(it[1].split(' / ')[0]))}" title="Lösung anhören">🔊</button><div class="fb" id="f${id}"></div></div>`}
+   else h+=`<div class="item"><span class="${/[а-яё]/i.test(it[0])?'rus':''}">${q}</span><br><textarea rows="2" placeholder="Deine Antwort / Notizen"></textarea><br><button class="b ghost" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden">Lösungsvorschlag zeigen</button><div class="sol" hidden>${esc(it[1])}</div></div>`});
+  if(e[2]=='gap')h+=`<button class="b" data-ck="${ei}">Prüfen</button><button class="b ghost" data-sh="${ei}">Lösungen zeigen</button>`;
+  h+=`</div>`});
+ p.innerHTML=h+`<div class="card">${kb()}</div>`;bindKb(p);
+ p.querySelectorAll('.play[data-s]').forEach(b=>b.onclick=()=>say(b.dataset.s));
+ p.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{const ei=+b.dataset.ck;let ok=0;const it=L.ex[ei][1];
+  it.forEach((x,ii)=>{const el=$(`#e${ei}_${ii}`);const r=check(el.value,x[1]);el.className='t '+['bad','mid','ok'][r];$(`#fe${ei}_${ii}`).innerHTML=r==2?'✔ richtig':r==1?'≈ fast richtig: <span class="rus">'+esc(x[1])+'</span>':'✘ noch nicht – Tipp: Lies die Grammatik im PDF nach.';if(r==2)ok++});
+  addXP(ok*2,ok==it.length?'Превосхо́дно!':'Weiter so!');if(ok/it.length>=.8){S.b[L.n]=S.b[L.n]||{};S.b[L.n]['g'+ei]=1;if(L.ex.filter(e=>e[2]=='gap').every((e,k)=>S.b[L.n]['g'+L.ex.indexOf(e)]))badge(L.n,'g');save()}});
+ p.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>{const ei=+b.dataset.sh;L.ex[ei][1].forEach((x,ii)=>{$(`#fe${ei}_${ii}`).innerHTML='Lösung: <span class="rus">'+esc(x[1])+'</span>'})})}
+function diktat(p){const ss=lines().map(s=>s.replace(/^—\s*/,'')).filter(s=>s.split(' ').length>=2).slice(0,6);
+ p.innerHTML=`<div class="card"><h2>🎙️ Diktat</h2><p class="note">Höre jeden Satz (so oft du willst) und schreibe ihn auf. Akzentzeichen und ё/е werden beim Prüfen nicht gewertet.</p>${ss.map((s,i)=>`<div class="item"><button class="play" data-i="${i}">▶</button> <button class="b ghost" data-sl="${i}">🐢</button><br><input class="t rus" id="d${i}" autocomplete="off" spellcheck="false"><div class="fb" id="fd${i}"></div></div>`).join('')}<button class="b" id="dck">Prüfen</button></div><div class="card">${kb()}</div>`;bindKb(p);
+ p.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>say(ss[b.dataset.i]));p.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>say(ss[b.dataset.sl],null,rate*.7));
+ $('#dck').onclick=()=>{let ok=0;ss.forEach((s,i)=>{const el=$('#d'+i);const r=check(el.value,s);el.className='t rus '+['bad','mid','ok'][r];$('#fd'+i).innerHTML=(r==2?'✔ ':'')+'<span class="rus">'+esc(s)+'</span>';if(r)ok++});addXP(ok*3,'Diktat geprüft');if(ok/ss.length>=.8)badge(L.n,'d')}}
+function vurl(l){return l.video_id?('https://www.youtube.com/watch?v='+l.video_id):('https://www.youtube.com/results?search_query='+encodeURIComponent(l.cult[2]))}
+function kultur(p){const c=L.cult;
+ p.innerHTML=`<div class="card"><h2>🌍 ${esc(c[0])}</h2><p>${md(c[1])}</p><p><a class="b" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="${vurl(L)}">▶ Original-Video ansehen</a> <span class="note">Suchbegriff: <span class="rus">${esc(c[2])}</span> – achte auf Muttersprachler in ihrem natürlichen Tempo.</span></p></div>
+ <div class="card"><h2>🧭 Kulturaufgabe</h2><p>${esc(c[3])}</p><textarea rows="5" id="cn" placeholder="Deine Antwort …">${esc((S.notes||{})[L.n]||'')}</textarea><br><button class="b" id="cs">Speichern</button><button class="b ghost" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden">Erwartungshorizont zeigen</button><div class="sol" hidden>${esc(c[4])}</div></div>`;
+ $('#cs').onclick=()=>{S.notes=S.notes||{};S.notes[L.n]=$('#cn').value;save();addXP(5,'Сохранено́!')}}
+// ---------- Video-Weiterleitung (QR im PDF) ----------
+function video(n){const l=D.lessons.find(x=>x.n==n);if(!l)return home();document.body.className=lvc(l.lv);$('#h1').textContent='Kultur · Lektion '+n;$('#hru').textContent=l.cult[0];
+ app.innerHTML=`<div class="card"><h2>🌍 ${esc(l.cult[0])}</h2>${l.video_id?`<div style="position:relative;padding-top:56.25%"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px" src="https://www.youtube-nocookie.com/embed/${l.video_id}" allowfullscreen></iframe></div>`:`<p>Kurze Originalvideos zum Thema (russischsprachig, authentische Stimmen):</p><p><a class="b" style="text-decoration:none;display:inline-block" href="${vurl(l)}">▶ Videos auf YouTube öffnen</a></p><p class="note">Suchbegriff: <span class="rus">${esc(l.cult[2])}</span>. Wähle ein Video von 2–6 Minuten. Tipp: Untertitel auf „Russisch“ stellen.</p>`}
+ <p><b>Aufgabe:</b> ${esc(l.cult[3])}</p><p><a href="?l=${n}">→ zu den interaktiven Übungen der Lektion ${n}</a></p></div>`}
+// ---------- Klausur-Hörteile ----------
+function exam(id){const e=D.exams.find(x=>x.id==id);if(!e)return home();document.body.className=lvc(e.lv);$('#h1').textContent=e.title+' – '+e.sub;$('#hru').textContent='Niveau '+e.lv+' · '+e.dur;
+ const a=e.parts.find(p=>p.audio);let plays=0;
+ app.innerHTML=`<div class="card"><h2>🎧 ${esc(a.t)}</h2><p>${esc(a.instr)}</p>${ctl(e.lv.split('/').pop())}<p><button class="b big" id="ep">▶ Hörtext abspielen</button> <span id="pc" class="note">0 / 2 Durchgänge</span></p>
+ <p class="note">Prüfungsbedingungen: zweimal hören, beim ersten Mal nur zuhören, beim zweiten Mal Notizen machen. Tempo nicht verändern.</p>
+ <button class="b ghost" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden">Transkript (erst nach der Klausur!)</button><div class="sol rus" hidden>${esc(a.audio)}</div></div>
+ ${id=='AK'?`<div class="card"><h2>🎙️ Sprechen (Teil E2)</h2><p>Die App stellt dir drei Fragen. Nach jeder Frage hast du 60 Sekunden. Nimm dich mit dem Smartphone auf.</p><button class="b" id="sq">▶ Start</button><div id="sqv" class="big rus" style="margin-top:10px"></div></div>`:''}`;
+ loadV();rate=e.rate;$('#ep').onclick=()=>{plays++;$('#pc').textContent=plays+' / 2 Durchgänge'+(plays>2?' (mehr als im Original erlaubt)':'');say(a.audio,null,rate)};
+ if(id=='AK'){const Q=['Расскажите о самом ярком впечатлении от русской культуры в этом курсе.','Какую роль, по-вашему, играет язык для идентичности человека?','Что бы вы посоветовали человеку, который только начинает учить русский язык?'];
+  $('#sq').onclick=()=>{let i=0;const nx=()=>{if(i>=Q.length){$('#sqv').textContent='Конец. Спасибо! 🎉';return}$('#sqv').textContent=(i+1)+'. '+Q[i];say(Q[i],()=>{let t=60;const iv=setInterval(()=>{t--;$('#sqv').textContent=(i+1)+'. '+Q[i]+'  ⏱ '+t;if(t<=0){clearInterval(iv);i++;nx()}},1000)},e.rate)};nx()}}}
+save();
+if(P.get('l'))lesson(+P.get('l'));else if(P.get('v'))video(+P.get('v'));else if(P.get('x'))exam(P.get('x'));else home();
+</script>
+</body>
+</html>
